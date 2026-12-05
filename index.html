@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGB Colors</title>
+<meta name="description" content="Twelve neon color games: mix red, green and blue by eye, hunt a shade in a picture, spot the odd tile, sort gradients, and challenge a friend.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RGB Colors">
+<meta property="og:title" content="RGB Colors">
+<meta property="og:description" content="Twelve neon color games: mix red, green and blue by eye, hunt a shade in a picture, spot the odd tile, sort gradients, and challenge a friend.">
+<meta property="og:url" content="https://rgb.motlin.com/">
+<meta property="og:image" content="https://rgb.motlin.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RGB COLORS in red, green and blue neon over a dark arcade screen with three glowing color sliders">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RGB Colors">
+<meta name="twitter:description" content="Twelve neon color games: mix red, green and blue by eye, hunt a shade in a picture, spot the odd tile, sort gradients, and challenge a friend.">
+<meta name="twitter:image" content="https://rgb.motlin.com/og.jpg">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RGB Colors">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <button type="button" class="ghost mute" id="mute" aria-pressed="false">Sound on</button>
+  <h1><span class="r">R</span><span class="g">G</span><span class="b">B</span> <span class="w">COLORS</span></h1>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-m="classic">Classic</button>
+    <button type="button" role="tab" data-m="hunt">Color Hunt</button>
+    <button type="button" role="tab" data-m="odd">Odd One Out</button>
+    <button type="button" role="tab" data-m="sort">Color Sort</button>
+    <button type="button" role="tab" data-m="link">Missing Link</button>
+    <button type="button" role="tab" data-m="closer">Closer Call</button>
+    <button type="button" role="tab" data-m="rush">Speed Rush</button>
+    <button type="button" role="tab" data-m="mem">Memory Mix</button>
+    <button type="button" role="tab" data-m="opp">Opposite</button>
+    <button type="button" role="tab" data-m="filter">Fix the Filter</button>
+    <button type="button" role="tab" data-m="simon">Color Simon</button>
+    <button type="button" role="tab" data-m="duo">2 Player</button>
+  </div>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+
+  <div class="cab">
+    <section class="mode" id="m-classic">
+      <div class="split">
+        <div class="L"><div class="lab">TARGET</div><div class="chip" id="cT"></div></div>
+        <div class="R"><div class="lab">YOUR MIX</div><div class="chip" id="cY"></div></div>
+      </div>
+      <div class="res" id="r-classic"></div>
+      <div class="ctrl">
+        <div class="faders">
+          <label class="fd"><span class="tag tr">R</span><input id="fr" type="range" min="0" max="255" value="128" aria-label="Red"></label>
+          <label class="fd"><span class="tag tg">G</span><input id="fg" type="range" min="0" max="255" value="128" aria-label="Green"></label>
+          <label class="fd"><span class="tag tb">B</span><input id="fb" type="range" min="0" max="255" value="128" aria-label="Blue"></label>
+        </div>
+        <div class="row"><button id="cLock" type="button">LOCK IN</button></div>
+        <div class="keys">Enter locks in and moves to the next color. Arrow keys nudge a focused slider.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-hunt">
+      <div class="split slim">
+        <div class="L"><div class="lab">TARGET</div><div class="chip" id="hT"></div></div>
+        <div class="R"><div class="lab">YOUR PICK</div><div class="chip" id="hY">?</div></div>
+      </div>
+      <div class="view" id="hv">
+        <canvas id="hc"></canvas>
+        <div class="zc"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">&minus;</button><button type="button" id="zFit" aria-label="Reset view">FIT</button></div>
+        <div class="zl" id="zl">1x</div>
+      </div>
+      <div class="res" id="r-hunt"></div>
+      <div class="ctrl">
+        <div class="msg" id="hMsg"></div>
+        <div class="row"><button id="hLock" type="button">LOCK IN</button></div>
+        <div class="keys">Scroll or pinch to zoom, drag to pan, tap to pick a spot. Pick as often as you like, then lock in.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-odd">
+      <div class="grid" id="og"></div>
+      <div class="res" id="r-odd"></div>
+      <div class="ctrl"><div class="keys">Tap the tile that is a slightly different color.</div></div>
+    </section>
+
+    <section class="mode" id="m-sort">
+      <div class="strip" id="sStrip"></div>
+      <div class="res" id="r-sort"></div>
+      <div class="ctrl">
+        <div class="msg" id="sMsg"></div>
+        <div class="keys">Tap two tiles to swap them. Make the colors blend smoothly from one end to the other. Tiles with a dot are locked in place.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-link">
+      <div class="strip" id="lStrip"></div>
+      <div class="lab gapq">WHICH COLOR FILLS THE GAP?</div>
+      <div class="opts" id="lOpts"></div>
+      <div class="msg" id="lMsg"></div>
+    </section>
+
+    <section class="mode" id="m-closer">
+      <div class="trio">
+        <div><div class="lab">LEFT</div><button type="button" class="cc ccl" id="ccA" aria-label="Left color"></button></div>
+        <div><div class="lab">TARGET</div><div class="cc cct" id="ccT"></div></div>
+        <div><div class="lab">RIGHT</div><button type="button" class="cc ccr" id="ccB" aria-label="Right color"></button></div>
+      </div>
+      <div class="msg" id="ccMsg"></div>
+      <div class="keys">Tap the side that is closer to the target. Left and right arrow keys work too.</div>
+    </section>
+
+    <section class="mode" id="m-rush">
+      <div class="split slim">
+        <div class="L"><div class="lab">FIND THIS COLOR</div><div class="chip" id="rT">?</div></div>
+        <div class="R"><div class="lab">TIME</div><div class="chip clock" id="rTime">60</div></div>
+      </div>
+      <div class="grid below" id="rg"></div>
+      <div class="res" id="r-rush"></div>
+      <div class="ctrl">
+        <div class="row" id="rStartRow"><button type="button" id="rStart">START 60 SECONDS</button></div>
+        <div class="keys">Tap the tile that exactly matches the target. Each correct tap adds 2 seconds; a wrong tap costs 3.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-mem">
+      <div class="split">
+        <div class="L"><div class="lab">TARGET</div><div class="chip" id="mT"></div></div>
+        <div class="R"><div class="lab">YOUR MIX</div><div class="chip" id="mY"></div></div>
+      </div>
+      <div class="res" id="r-mem"></div>
+      <div class="ctrl">
+        <div class="msg" id="mMsg"></div>
+        <div class="faders">
+          <label class="fd"><span class="tag tr">R</span><input id="mr" class="ch0" type="range" min="0" max="255" value="128" aria-label="Red"></label>
+          <label class="fd"><span class="tag tg">G</span><input id="mg" class="ch1" type="range" min="0" max="255" value="128" aria-label="Green"></label>
+          <label class="fd"><span class="tag tb">B</span><input id="mb" class="ch2" type="range" min="0" max="255" value="128" aria-label="Blue"></label>
+        </div>
+        <div class="row"><button id="mLock" type="button">LOCK IN</button></div>
+        <div class="keys">Memorize the target before it hides, then mix it from memory.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-opp">
+      <div class="split">
+        <div class="L"><div class="lab">TARGET</div><div class="chip" id="oT"></div></div>
+        <div class="R"><div class="lab">ITS OPPOSITE</div><div class="chip" id="oY"></div></div>
+      </div>
+      <div class="res" id="r-opp"></div>
+      <div class="ctrl">
+        <div class="faders">
+          <label class="fd"><span class="tag tr">R</span><input id="opr" class="ch0" type="range" min="0" max="255" value="128" aria-label="Red"></label>
+          <label class="fd"><span class="tag tg">G</span><input id="opg" class="ch1" type="range" min="0" max="255" value="128" aria-label="Green"></label>
+          <label class="fd"><span class="tag tb">B</span><input id="opb" class="ch2" type="range" min="0" max="255" value="128" aria-label="Blue"></label>
+        </div>
+        <div class="row"><button id="oLock" type="button">LOCK IN</button></div>
+        <div class="keys">The opposite flips every channel: lots of red becomes little red, and so on. Mix it by eye, then lock in.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-filter">
+      <div class="split">
+        <div class="L"><div class="lab">ORIGINAL</div><canvas class="chip fcv" id="fO" width="400" height="300"></canvas></div>
+        <div class="R"><div class="lab">FILTERED</div><canvas class="chip fcv" id="fY" width="400" height="300"></canvas></div>
+      </div>
+      <div class="res" id="r-filter"></div>
+      <div class="ctrl">
+        <div class="faders">
+          <label class="fd"><span class="tag tr">R</span><input id="xr" class="ch0" type="range" min="0" max="200" value="100" aria-label="Red"></label>
+          <label class="fd"><span class="tag tg">G</span><input id="xg" class="ch1" type="range" min="0" max="200" value="100" aria-label="Green"></label>
+          <label class="fd"><span class="tag tb">B</span><input id="xb" class="ch2" type="range" min="0" max="200" value="100" aria-label="Blue"></label>
+        </div>
+        <div class="row"><button id="xLock" type="button">LOCK IN</button></div>
+        <div class="keys">Each slider turns that color channel down or up. Cancel out the filter until the right picture matches the left.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-simon">
+      <div class="split slim">
+        <div class="L"><div class="lab">WATCH</div><div class="chip" id="smT"></div></div>
+        <div class="R"><div class="lab">STEP</div><div class="chip clock" id="smS">-</div></div>
+      </div>
+      <div class="grid below" id="smg"></div>
+      <div class="res" id="r-simon"></div>
+      <div class="ctrl">
+        <div class="row" id="smStartRow"><button id="smStart" type="button">START</button></div>
+        <div class="keys">Watch the colors flash one at a time, then tap the pads in the same order.</div>
+      </div>
+    </section>
+
+    <section class="mode" id="m-duo">
+      <div class="duo" id="du-setup">
+        <div class="lab who">WHO IS PLAYING?</div>
+        <div class="names">
+          <label>Player 1<input id="duN1" type="text" maxlength="30" placeholder="Player 1" autocomplete="off"></label>
+          <label>Player 2<input id="duN2" type="text" maxlength="30" placeholder="Player 2" autocomplete="off"></label>
+        </div>
+        <div class="row"><button type="button" id="duStart">START</button></div>
+      </div>
+
+      <div class="duo" id="du-pick">
+        <div class="lab dbig" id="duPickMsg"></div>
+        <div class="chip solo" id="duPC"></div>
+        <div class="faders">
+          <label class="fd nfd"><span class="tag tr">R</span><input id="dpr" class="ch0" type="range" min="0" max="255" value="128" aria-label="Red"><output class="nv" id="dprv">128</output></label>
+          <label class="fd nfd"><span class="tag tg">G</span><input id="dpg" class="ch1" type="range" min="0" max="255" value="128" aria-label="Green"><output class="nv" id="dpgv">128</output></label>
+          <label class="fd nfd"><span class="tag tb">B</span><input id="dpb" class="ch2" type="range" min="0" max="255" value="128" aria-label="Blue"><output class="nv" id="dpbv">128</output></label>
+        </div>
+        <div class="row"><button type="button" id="duLockSecret">LOCK SECRET COLOR</button></div>
+      </div>
+
+      <div class="duo" id="du-pass">
+        <div class="score pass">PASS IT!</div>
+        <p class="dbig" id="duPassMsg"></p>
+        <div class="row"><button type="button" id="duGo">START GUESSING</button></div>
+      </div>
+
+      <div class="duo" id="du-guess">
+        <div class="lab dbig" id="duGuessMsg"></div>
+        <div class="split">
+          <div class="L"><div class="lab">SECRET</div><div class="chip" id="duS">?</div></div>
+          <div class="R"><div class="lab">YOUR GUESS</div><div class="chip" id="duG"></div></div>
+        </div>
+        <div class="msg" id="duFeed"></div>
+        <div class="faders">
+          <label class="fd nfd"><span class="tag tr">R</span><input id="dgr" class="ch0" type="range" min="0" max="255" value="128" aria-label="Red"><output class="nv" id="dgrv">128</output></label>
+          <label class="fd nfd"><span class="tag tg">G</span><input id="dgg" class="ch1" type="range" min="0" max="255" value="128" aria-label="Green"><output class="nv" id="dggv">128</output></label>
+          <label class="fd nfd"><span class="tag tb">B</span><input id="dgb" class="ch2" type="range" min="0" max="255" value="128" aria-label="Blue"><output class="nv" id="dgbv">128</output></label>
+        </div>
+        <div class="row"><button type="button" id="duGuess">GUESS</button><button type="button" class="ghost" id="duGiveUp">Give up and reveal</button></div>
+        <div class="hist" id="duHist"></div>
+      </div>
+
+      <div class="duo" id="du-win">
+        <div class="split">
+          <div class="L"><div class="lab">SECRET</div><div class="chip" id="duWS"></div></div>
+          <div class="R"><div class="lab">FINAL GUESS</div><div class="chip" id="duWG"></div></div>
+        </div>
+        <div class="score" id="duWScore"></div>
+        <div class="grade" id="duWGrade"></div>
+        <p class="dbig" id="duWMsg"></p>
+        <div class="row"><button type="button" id="duNext">NEXT</button></div>
+      </div>
+
+      <div class="duo" id="du-final">
+        <div class="score final" id="duFTitle"></div>
+        <p class="dbig" id="duFMsg"></p>
+        <div class="fcards" id="duFCards"></div>
+        <div class="row"><button type="button" id="duAgain">PLAY AGAIN</button><button type="button" class="ghost" id="duNew">New players</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="reelWrap">
+    <h2>This run</h2>
+    <div class="reel" id="reel"></div>
+  </div>
+  <div class="row"><button class="ghost" id="reset" type="button">Start a new run</button></div>
+  <div class="best" id="lifetime"></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

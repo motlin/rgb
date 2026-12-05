@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs>
+<radialGradient id="night" gradientUnits="userSpaceOnUse" cx="600" cy="-63" r="1200" gradientTransform="translate(0 -63) scale(1 .5) translate(0 63)"><stop offset="0" stop-color="#1a0f2e"/><stop offset=".6" stop-color="#07070d"/></radialGradient>
+<linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151526"/><stop offset="1" stop-color="#0c0c16"/></linearGradient>
+<linearGradient id="tr"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#ff0000"/></linearGradient>
+<linearGradient id="tg"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#00ff00"/></linearGradient>
+<linearGradient id="tb"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0000ff"/></linearGradient>
+<linearGradient id="rule"><stop offset="0" stop-color="#ff2d55" stop-opacity="0"/><stop offset=".25" stop-color="#ff2d55"/><stop offset=".5" stop-color="#2dff7a"/><stop offset=".75" stop-color="#2d8cff"/><stop offset="1" stop-color="#2d8cff" stop-opacity="0"/></linearGradient>
+<filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="wide" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="20"/></filter>
+<filter id="halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#07070d" opacity=".28"/></pattern>
+<clipPath id="chip"><rect x="120" y="286" width="448" height="246" rx="9"/></clipPath>
+</defs>
+<rect width="1200" height="630" fill="#07070d"/>
+<rect width="1200" height="630" fill="url(#night)"/>
+
+<!-- title -->
+<g font-family="Tektur" font-weight="900" font-size="128" letter-spacing="10.24" text-anchor="middle">
+<text x="605" y="152" filter="url(#wide)" opacity=".7"><tspan fill="#ff2d55">R</tspan><tspan fill="#2dff7a">G</tspan><tspan fill="#2d8cff">B</tspan><tspan fill="#ff3df2"> COLORS</tspan></text>
+<text x="605" y="152" filter="url(#soft)" opacity=".75"><tspan fill="#ff2d55">R</tspan><tspan fill="#2dff7a">G</tspan><tspan fill="#2d8cff">B</tspan><tspan fill="#ff3df2" fill-opacity=".7"> COLORS</tspan></text>
+<text x="605" y="152"><tspan fill="#ff2d55">R</tspan><tspan fill="#2dff7a">G</tspan><tspan fill="#2d8cff">B</tspan><tspan fill="#fff"> COLORS</tspan></text>
+</g>
+<rect x="150" y="40" width="900" height="130" fill="url(#scan)"/>
+<rect x="170" y="180" width="860" height="5" fill="#ff3df2" filter="url(#soft)"/>
+<rect x="170" y="180" width="860" height="4" fill="url(#rule)"/>
+
+<!-- cabinet screen -->
+<rect x="80" y="222" width="1040" height="350" rx="30" fill="#ff3df2" opacity=".22" filter="url(#wide)"/>
+<rect x="80" y="222" width="1040" height="350" rx="30" fill="url(#cab)" stroke="#000" stroke-width="5"/>
+<rect x="80" y="222" width="1040" height="350" rx="30" fill="none" stroke="#2a2a44" stroke-width="3"/>
+
+<!-- split swatch: target left, your mix right -->
+<g font-family="Orbitron" font-weight="700" font-size="19" fill="#8a8cab" text-anchor="middle" letter-spacing="1">
+<text x="229" y="266">TARGET</text>
+<text x="459" y="266">YOUR MIX</text>
+</g>
+<rect x="114" y="280" width="460" height="258" rx="14" fill="#6b6b6b"/>
+<g clip-path="url(#chip)">
+<rect x="120" y="286" width="224" height="246" fill="#ff9a1f"/>
+<rect x="344" y="286" width="224" height="246" fill="#e0782e"/>
+</g>
+
+<!-- faders -->
+<g font-family="Orbitron" font-weight="700" font-size="38" text-anchor="middle">
+<text x="634" y="343" fill="#ff2d55" filter="url(#halo)">R</text><text x="634" y="343" fill="#ff2d55">R</text>
+<text x="634" y="423" fill="#2dff7a" filter="url(#halo)">G</text><text x="634" y="423" fill="#2dff7a">G</text>
+<text x="634" y="503" fill="#2d8cff" filter="url(#halo)">B</text><text x="634" y="503" fill="#2d8cff">B</text>
+</g>
+<rect x="676" y="317" width="404" height="24" rx="12" fill="#ff2d55" opacity=".75" filter="url(#soft)"/>
+<rect x="676" y="397" width="404" height="24" rx="12" fill="#2dff7a" opacity=".75" filter="url(#soft)"/>
+<rect x="676" y="477" width="404" height="24" rx="12" fill="#2d8cff" opacity=".75" filter="url(#soft)"/>
+<rect x="676" y="317" width="404" height="24" rx="12" fill="url(#tr)" stroke="#fff" stroke-opacity=".13" stroke-width="1.5"/>
+<rect x="676" y="397" width="404" height="24" rx="12" fill="url(#tg)" stroke="#fff" stroke-opacity=".13" stroke-width="1.5"/>
+<rect x="676" y="477" width="404" height="24" rx="12" fill="url(#tb)" stroke="#fff" stroke-opacity=".13" stroke-width="1.5"/>
+<circle cx="1013" cy="329" r="30" fill="#ff2d55" filter="url(#halo)"/><circle cx="1013" cy="329" r="22" fill="#fff" stroke="#ff2d55" stroke-width="7"/>
+<circle cx="867" cy="409" r="30" fill="#2dff7a" filter="url(#halo)"/><circle cx="867" cy="409" r="22" fill="#fff" stroke="#2dff7a" stroke-width="7"/>
+<circle cx="764" cy="489" r="30" fill="#2d8cff" filter="url(#halo)"/><circle cx="764" cy="489" r="22" fill="#fff" stroke="#2d8cff" stroke-width="7"/>
+
+<text x="600" y="611" font-family="Orbitron" font-weight="700" font-size="20" letter-spacing="3" text-anchor="middle" fill="#8a8cab">rgb.motlin.com</text>
+</svg>
