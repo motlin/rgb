@@ -205,8 +205,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/tektur':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
     devDependencies:
       '@playwright/test':
         specifier: 1.65.2
@@ -517,8 +517,8 @@ packages:
   '@fontsource/share-tech-mono@5.3.1':
     resolution: {integrity: sha512-QmsitwQJrPROoa7K+31Fik5fCMSI8guDcOQ10UBUIP/Eh9c7C4byol/182c9UvVCKDmIQ/uoTGHJE5TzHa82kQ==}
 
-  '@fontsource/tektur@5.3.0':
-    resolution: {integrity: sha512-Yp5ejjv/9+bxoT2zl6aKI3uBkuwLJ/aA+yAf1e9iUoaj6iE26QDL78pKTbpZj0+sm3gSOjy0p1XyKmnIGyCD9Q==}
+  '@fontsource/tektur@5.3.1':
+    resolution: {integrity: sha512-8WGA2CDDEI1Xd2GUiaKjWQYDdop5xh7borhv2ZPzmk0NFkVuViuSOv7KXD8hmuZ2g0n9ofeW4EmHIVX65k+27A==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2451,7 +2451,7 @@ snapshots:
 
   '@fontsource/share-tech-mono@5.3.1': {}
 
-  '@fontsource/tektur@5.3.0': {}
+  '@fontsource/tektur@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 
