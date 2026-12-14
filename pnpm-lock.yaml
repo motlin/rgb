@@ -202,8 +202,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/share-tech-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/tektur':
         specifier: ^5.3.0
         version: 5.3.0
@@ -514,8 +514,8 @@ packages:
   '@fontsource/orbitron@5.3.0':
     resolution: {integrity: sha512-+BhPsbUAo/AF7sRcf+TEexm+EWWkgTiR9Zwb7AhYIPkc5oplfvw0C45Oc2xlKPhwVEmxG8hHuA6/Ansbl+Bc6w==}
 
-  '@fontsource/share-tech-mono@5.3.0':
-    resolution: {integrity: sha512-hVEzVCzEid/fBfhggMyvkfDzn9ODrMihxC0EiOeQK3BuQNvdjmith2ERnoDNUkbW8zhufbKNuCgaSoT8LUNpuQ==}
+  '@fontsource/share-tech-mono@5.3.1':
+    resolution: {integrity: sha512-QmsitwQJrPROoa7K+31Fik5fCMSI8guDcOQ10UBUIP/Eh9c7C4byol/182c9UvVCKDmIQ/uoTGHJE5TzHa82kQ==}
 
   '@fontsource/tektur@5.3.0':
     resolution: {integrity: sha512-Yp5ejjv/9+bxoT2zl6aKI3uBkuwLJ/aA+yAf1e9iUoaj6iE26QDL78pKTbpZj0+sm3gSOjy0p1XyKmnIGyCD9Q==}
@@ -2449,7 +2449,7 @@ snapshots:
 
   '@fontsource/orbitron@5.3.0': {}
 
-  '@fontsource/share-tech-mono@5.3.0': {}
+  '@fontsource/share-tech-mono@5.3.1': {}
 
   '@fontsource/tektur@5.3.0': {}
 
